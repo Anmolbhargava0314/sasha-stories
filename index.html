@@ -18,39 +18,43 @@ body{margin:0;background:var(--cream);color:#38221d;font-family:Poppins,sans-ser
   position:fixed;
   inset:0;
   z-index:9999;
-  pointer-events:none;
   display:flex;
-  animation:gateDisappear 1s ease 3s forwards;
+  pointer-events:none;
+  animation:gateDisappear 0.1s ease 3.1s forwards;
 }
+
 .gate{
   width:50%;
   height:100%;
   background-image:url('wedding-gates.png');
   background-size:200% 100%;
   background-repeat:no-repeat;
+  transition:none;
 }
 
 .gate-left{
   background-position:left center;
-  animation:openLeft 2s ease 1s forwards;
+  transform-origin:left center;
+  animation:openLeft 2s ease-in-out 1s forwards;
 }
 
 .gate-right{
   background-position:right center;
-  animation:openRight 2s ease 1s forwards;
+  transform-origin:right center;
+  animation:openRight 2s ease-in-out 1s forwards;
 }
-.gate-left{animation:openLeft 2s ease 1s forwards}
-.gate-right{animation:openRight 2s ease 1s forwards}
+
 @keyframes openLeft{
   to{transform:translateX(-100%)}
 }
+
 @keyframes openRight{
   to{transform:translateX(100%)}
 }
+
 @keyframes gateDisappear{
   to{visibility:hidden}
-}
-.eyebrow{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#f4d99d}
+}.eyebrow{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#f4d99d}
 h1,h2,h3{font-family:'Cormorant Garamond',serif}
 .hero h1{font-size:clamp(48px,12vw,88px);line-height:.95;margin:22px 0;color:#f6dca4;font-weight:500}
 .hero p{font-size:14px;line-height:1.9}
