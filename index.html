@@ -149,7 +149,14 @@ animation: petalsFall 25s linear infinite;
     <p>10 – 12 December 2026 · Kanpur</p>
   </div>
 </header>
+<audio id="weddingMusic" loop>
+  <source src="shehnai.mp3" type="audio/mpeg">
+</audio>
 
+<button id="musicButton" class="btn" onclick="toggleMusic()"
+style="position:fixed;bottom:20px;right:20px;z-index:10000;border-radius:30px;">
+  ♫ Play Music
+</button>
 <section id="celebration">
   <div class="intro">
     <h2 class="section-title">A Celebration of Love</h2>
@@ -340,6 +347,22 @@ window.addEventListener("load", function () {
     if (gate) gate.remove();
   }, 4500);
 });
+  const weddingMusic = document.getElementById("weddingMusic");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+  if (weddingMusic.paused) {
+    try {
+      await weddingMusic.play();
+      musicButton.textContent = "♫ Pause Music";
+    } catch (error) {
+      musicButton.textContent = "Tap to Play Music";
+    }
+  } else {
+    weddingMusic.pause();
+    musicButton.textContent = "♫ Play Music";
+  }
+}
 </script>
 </body>
 </html>
