@@ -3,213 +3,255 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#SashaStories | Akansha & Sanay</title>
-<meta name="theme-color" content="#35121e">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap');
-
-:root {
-  --wine:#35121e; --gold:#d8b56d; --cream:#f8edda;
-}
+:root{--maroon:#4b101d;--gold:#d7b46a;--cream:#fff8ec}
 *{box-sizing:border-box}
-body{margin:0;background:var(--wine);color:var(--cream);font-family:Poppins,sans-serif;text-align:center}
-.hero{
- min-height:100vh;display:flex;flex-direction:column;justify-content:center;
- align-items:center;padding:35px 20px;
- background:radial-gradient(ellipse at center,#713849 0%,#35121e 65%,#210b13 100%);
- border:8px double var(--gold);outline:1px solid var(--gold);outline-offset:-17px;
-}
-.om{font-size:40px;color:var(--gold);margin-bottom:10px}
-h1{font:500 clamp(35px,8vw,65px) 'Cinzel',serif;color:var(--gold);margin:12px 0}
-h2{font:400 28px 'Playfair Display',serif;color:var(--gold)}
-.names{font:italic clamp(25px,6vw,43px) 'Playfair Display',serif;margin:22px 0}
-.sub{letter-spacing:4px;font-size:11px;color:#ead6ae}
-.gold{color:var(--gold)}
-button,.btn{
- background:var(--gold);color:#35121e;border:0;padding:13px 24px;
- border-radius:3px;font:500 12px Poppins;letter-spacing:1px;
- cursor:pointer;text-decoration:none;display:inline-block;margin:8px
-}
-button:hover,.btn:hover{background:#f2d99e}
-section{padding:65px 20px;border-bottom:1px solid #795044}
-.section-title{font:400 30px 'Playfair Display',serif;color:var(--gold)}
-.card{max-width:650px;margin:22px auto;padding:28px 20px;border:1px solid #a98550;background:#451c2a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;max-width:850px;margin:25px auto}
-.event{border:1px solid #99764b;padding:22px;background:#451c2a}
-input,textarea{width:100%;padding:13px;margin:8px 0;background:#fff8ed;border:1px solid #c5a56b;color:#35121e;font:14px Poppins}
-textarea{min-height:100px}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:700px;margin:20px auto}
-.photo{min-height:130px;border:1px dashed var(--gold);display:grid;place-items:center;color:#d8b56d;background:#492432;padding:12px}
-.wish{padding:18px;border-bottom:1px solid #98734d;font:italic 17px 'Playfair Display',serif}
-footer{padding:40px 15px;color:var(--gold)}
-#countdown{font:22px 'Cinzel',serif;color:var(--gold);margin:20px}
-small{color:#dfc9a7}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:#38221d;font-family:Poppins,sans-serif}
+.hero{min-height:100svh;background:linear-gradient(#21081066,#21081099),url('hero-palace.png') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:35px 18px}
+.hero-content{max-width:700px}
+.eyebrow{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#f4d99d}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+.hero h1{font-size:clamp(48px,12vw,88px);line-height:.95;margin:22px 0;color:#f6dca4;font-weight:500}
+.hero p{font-size:14px;line-height:1.9}
+.hero .hashtag{color:#f3d18b;letter-spacing:3px}
+.btn{display:inline-block;background:var(--gold);color:#32101a;text-decoration:none;border:0;padding:13px 25px;border-radius:3px;font:500 12px Poppins;letter-spacing:1px;cursor:pointer}
+section{padding:65px 18px}
+.section-title{text-align:center;color:var(--maroon);font-size:42px;font-weight:500;margin:0 0 12px}
+.subtitle{text-align:center;color:#8b6b56;font-size:12px;letter-spacing:2px;margin:0 0 32px}
+.intro{text-align:center;max-width:680px;margin:auto;line-height:2}
+.shlok{font-family:'Cormorant Garamond',serif;font-size:22px;color:#8c5c29;line-height:1.8}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px auto}
+.countdown div{background:var(--maroon);color:white;padding:15px 18px;min-width:72px;border:1px solid var(--gold)}
+.countdown strong{display:block;font-size:27px;color:#f3d18b;font-family:'Cormorant Garamond'}
+.countdown small{font-size:9px;letter-spacing:1px}
+.events{background:#f5ead8}
+.event-grid{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
+.event{background:#fffaf2;border:1px solid #e5d2ad;padding:23px;border-radius:5px}
+.event .date{color:#a57935;font-size:11px;letter-spacing:2px}
+.event h3{font-size:27px;color:var(--maroon);margin:10px 0}
+.event p{font-size:12px;line-height:1.8;margin:5px 0}
+.theme{color:#9b702f;font-weight:600}
+.venue{text-align:center;background:var(--maroon);color:white}
+.venue .section-title{color:#f3d18b}
+.venue p{line-height:2;font-size:13px}
+.venue a{color:#f3d18b}
+.form-wrap{max-width:580px;margin:25px auto;background:white;padding:25px;border:1px solid #e5d2ad;border-radius:5px}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #d9c9b0;border-radius:3px;font:13px Poppins;background:#fffdf9}
+textarea{min-height:100px;resize:vertical}
+.form-wrap label{font-size:12px;color:#684638}
+.status{font-size:12px;margin-top:12px;min-height:20px}
+.gallery{max-width:950px;margin:25px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:4px}
+.wishes{max-width:700px;margin:25px auto;display:grid;gap:12px}
+.wish{background:white;border-left:3px solid var(--gold);padding:15px 18px}
+.wish strong{color:var(--maroon);font-family:'Cormorant Garamond';font-size:21px}
+.wish p{font-size:13px;line-height:1.7;margin:5px 0}
+footer{text-align:center;background:#260b13;color:#e8d3a6;padding:30px 15px;font-size:12px;line-height:2}
+@media(max-width:480px){section{padding:50px 15px}.section-title{font-size:36px}.hero{background-position:center}}
 </style>
 </head>
 <body>
 
 <header class="hero">
- <div class="om">॥ श्री गणेशाय नमः ॥</div>
- <div class="gold">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
- निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</div>
- <p class="sub">WITH THE BLESSINGS OF THE ALMIGHTY</p>
- <div style="font-size:48px;margin:20px">🙏</div>
- <p class="sub">A ROYAL CELEBRATION OF LOVE</p>
- <h1>#SashaStories</h1>
- <div class="names">Akansha <span class="gold">&</span> Sanay</div>
- <p class="sub">TWO HEARTS · ONE BEAUTIFUL JOURNEY</p>
- <div id="countdown">Wedding date coming soon</div>
- <button onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'})">OPEN OUR INVITATION ↓</button>
- <p class="sub" style="margin-top:30px">KANPUR · UTTAR PRADESH</p>
+  <div class="hero-content">
+    <div class="eyebrow">With the blessings of Lord Ganesha</div>
+    <p class="shlok">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभः<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
+    <p class="eyebrow">Together with our families</p>
+    <h1>Akansha<br>&amp; Sanay</h1>
+    <p>Two hearts, one beautiful journey.<br>Join us as we celebrate love, family and forever.</p>
+    <p class="hashtag">#SashaStories</p>
+    <a class="btn" href="#celebration">EXPLORE THE CELEBRATION</a>
+    <p>10 – 12 December 2026 · Kanpur</p>
+  </div>
 </header>
 
-<section id="invitation">
- <p class="sub">THE BEGINNING OF FOREVER</p>
- <h2 class="section-title">A New Chapter Begins</h2>
- <div class="card">
-  <p style="font:italic 21px 'Playfair Display'">Two souls, one destiny, and a lifetime of stories waiting to unfold.</p>
-  <h2>Akansha & Sanay</h2>
-  <p>With immense joy, we invite you to celebrate our wedding and bless our new beginning.</p>
-  <p class="gold">#SashaStories</p>
- </div>
+<section id="celebration">
+  <div class="intro">
+    <h2 class="section-title">A Celebration of Love</h2>
+    <p class="subtitle">THE COUNTDOWN BEGINS</p>
+    <p>With joyful hearts, we invite you to be part of three days filled with traditions, laughter, music and unforgettable memories.</p>
+    <div class="countdown" id="countdown">
+      <div><strong id="days">--</strong><small>DAYS</small></div>
+      <div><strong id="hours">--</strong><small>HOURS</small></div>
+      <div><strong id="minutes">--</strong><small>MINUTES</small></div>
+      <div><strong id="seconds">--</strong><small>SECONDS</small></div>
+    </div>
+  </div>
 </section>
 
-<section>
- <p class="sub">A JOURNEY OF LOVE</p>
- <h2 class="section-title">Our Beautiful Story</h2>
- <p>Every love story is special. Ours is a story we can't wait to share.</p>
- <div class="gallery">
-  <div class="photo">Couple photograph 01</div>
-  <div class="photo">Couple photograph 02</div>
-  <div class="photo">Couple photograph 03</div>
-  <div class="photo">Couple photograph 04</div>
- </div>
- <small>Our photographs will be added here soon.</small>
+<section class="events" id="events">
+  <h2 class="section-title">The Wedding Celebrations</h2>
+  <p class="subtitle">THREE DAYS · SIX BEAUTIFUL MOMENTS</p>
+  <div class="event-grid">
+    <article class="event">
+      <span class="date">10 DECEMBER 2026 · 1:00 PM ONWARDS</span>
+      <h3>Lagan Puja Ceremony</h3>
+      <p>A traditional ceremony filled with blessings and auspicious beginnings.</p>
+      <p class="theme">Traditional Ceremony</p>
+    </article>
+    <article class="event">
+      <span class="date">10 DECEMBER 2026 · 6:00 PM ONWARDS</span>
+      <h3>Rang-e-Mehendi</h3>
+      <p>An evening of art, color and celebration.</p>
+      <p class="theme">Theme: Green Hues</p>
+    </article>
+    <article class="event">
+      <span class="date">11 DECEMBER 2026 · 11:00 AM ONWARDS</span>
+      <h3>Golden Glow Gala</h3>
+      <p>Beats of dhol, colors of haldi, vibes of pure joy.</p>
+      <p class="theme">Theme: Shades of Pink</p>
+    </article>
+    <article class="event">
+      <span class="date">11 DECEMBER 2026 · 6:00 PM ONWARDS</span>
+      <h3>Night of Rings &amp; Revelry</h3>
+      <p>Get ready to witness the Shagun, Sagai &amp; Sangeet.</p>
+      <p class="theme">Theme: Glitz &amp; Glam</p>
+    </article>
+    <article class="event">
+      <span class="date">12 DECEMBER 2026 · 12:00 PM ONWARDS</span>
+      <h3>Chak Bhaat Ceremony</h3>
+      <p>BIRO BIAAT BHARAN NE AAYO</p>
+      <p class="theme">Theme: Formals &amp; Traditionals</p>
+    </article>
+    <article class="event">
+      <span class="date">12 DECEMBER 2026 · 8:00 PM ONWARDS</span>
+      <h3>Swagat Barat</h3>
+      <p>Two souls, one promise, a lifetime to unfold.</p>
+      <p class="theme">Theme: Indian Traditionals</p>
+    </article>
+  </div>
 </section>
 
-<section>
- <p class="sub">THREE DAYS OF CELEBRATION</p>
- <h2 class="section-title">Wedding Festivities</h2>
- <div class="grid">
-  <div class="event"><h2>Day One</h2><p>Event details coming soon</p><small>Venue & theme to be announced</small></div>
-  <div class="event"><h2>Day Two</h2><p>Event details coming soon</p><small>Venue & theme to be announced</small></div>
-  <div class="event"><h2>Day Three</h2><p>Event details coming soon</p><small>Venue & theme to be announced</small></div>
- </div>
- <a class="btn" href="#" onclick="alert('Venue link will be added soon');return false">OPEN GOOGLE MAPS</a>
+<section class="venue" id="venue">
+  <h2 class="section-title">The Wedding Venue</h2>
+  <p class="subtitle">WE CAN'T WAIT TO WELCOME YOU</p>
+  <h3 style="font-size:29px;color:#f3d18b">Shri Dwarika Prasad Bhargav Dharmaarth Trust</h3>
+  <p>478/A, Gwai, Khalasi Line, Purana Kanpur,<br>Kanpur, Uttar Pradesh 208002, India</p>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Shri+Dwarika+Prasad+Bhargav+Dharmaarth+Trust%2C+478%2FA%2C+Gwai%2C+Khalasi+Line%2C+Purana+Kanpur%2C+Kanpur%2C+Uttar+Pradesh+208002">OPEN IN GOOGLE MAPS</a>
 </section>
 
-<section>
- <p class="sub">YOUR BLESSINGS MEAN EVERYTHING</p>
- <h2 class="section-title">Leave a Blessing</h2>
- <div class="card">
-  <form id="wishForm">
-   <input id="guestName" placeholder="Your name" required maxlength="60">
-   <textarea id="wishMessage" placeholder="Write your blessings for Akansha & Sanay..." required maxlength="500"></textarea>
-   <button type="submit">SEND YOUR WISH ♡</button>
-  </form>
-  <p id="wishStatus"></p>
- </div>
- <div id="wishes"><p>Our collection of blessings will appear here.</p></div>
+<section id="wishes">
+  <h2 class="section-title">Your Blessings</h2>
+  <p class="subtitle">LEAVE A WISH FOR THE COUPLE</p>
+  <div class="form-wrap">
+    <form id="wishForm">
+      <label>Your name</label>
+      <input id="guestName" maxlength="60" required placeholder="Enter your name">
+      <label>Your wishes for Akansha &amp; Sanay</label>
+      <textarea id="wishMessage" maxlength="500" required placeholder="Write your blessings here..."></textarea>
+      <button class="btn" type="submit">SEND BLESSINGS</button>
+      <div class="status" id="wishStatus"></div>
+    </form>
+  </div>
+  <div class="wishes" id="wishesList"></div>
 </section>
 
-<section>
- <p class="sub">CAPTURE THE MOMENTS</p>
- <h2 class="section-title">Our Memory Wall</h2>
- <p>Be a part of our memories. Share your favourite wedding photographs!</p>
- <div class="card">
-  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple>
-  <button onclick="uploadPhotos()">UPLOAD PHOTOGRAPHS ↑</button>
-  <p id="uploadStatus"></p>
- </div>
- <div id="memoryGallery" class="gallery"></div>
+<section id="gallerySection" class="events">
+  <h2 class="section-title">Our Shared Memories</h2>
+  <p class="subtitle">SHARE YOUR WEDDING MOMENTS</p>
+  <div class="form-wrap">
+    <form id="photoForm">
+      <label>Your name</label>
+      <input id="photoName" maxlength="60" required placeholder="Enter your name">
+      <label>Choose a photo (JPG, PNG or WebP · max 50 MB)</label>
+      <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" required>
+      <button class="btn" type="submit">UPLOAD PHOTO</button>
+      <div class="status" id="photoStatus"></div>
+    </form>
+  </div>
+  <div class="gallery" id="gallery"></div>
 </section>
 
 <footer>
- <h2>#SashaStories</h2>
- <p>Made with love for Akansha & Sanay</p>
- <p class="gold">A celebration today. A lifetime of memories tomorrow.</p>
- <small>Kanpur, Uttar Pradesh</small>
+  <div style="font-family:'Cormorant Garamond';font-size:28px;color:#f3d18b">Akansha &amp; Sanay</div>
+  Made with love · #SashaStories<br>
+  10 – 12 December 2026
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://ilerihbrtbxppmtddksd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_nMAFJTQDyNirmxbOT8agZw_2XreCU2A;
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_KEY = "sb_publishable_nMAFJTQDyNirmxbOT8agZw_2XreCU2A";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const bucket = "wedding-photos";
 
-// Add wedding date later in this format:
-// const weddingDate = "2026-12-10T19:00:00+05:30";
-const weddingDate = null;
-
+const weddingDate = new Date("2026-12-10T13:00:00+05:30").getTime();
 function updateCountdown(){
- const el=document.getElementById("countdown");
- if(!weddingDate){el.textContent="The countdown begins soon ✨";return;}
- const diff=new Date(weddingDate)-new Date();
- if(diff<=0){el.textContent="The celebrations have begun!";return;}
- const d=Math.floor(diff/86400000);
- const h=Math.floor(diff/3600000)%24;
- const m=Math.floor(diff/60000)%60;
- const s=Math.floor(diff/1000)%60;
- el.textContent=`${d} DAYS · ${h} HRS · ${m} MIN · ${s} SEC`;
+  const diff = weddingDate - Date.now();
+  if(diff <= 0){
+    document.getElementById("countdown").innerHTML = "The celebrations have begun!";
+    return;
+  }
+  document.getElementById("days").textContent = Math.floor(diff/86400000);
+  document.getElementById("hours").textContent = Math.floor(diff%86400000/3600000);
+  document.getElementById("minutes").textContent = Math.floor(diff%3600000/60000);
+  document.getElementById("seconds").textContent = Math.floor(diff%60000/1000);
 }
-setInterval(updateCountdown,1000);updateCountdown();
+updateCountdown();
+setInterval(updateCountdown,1000);
 
-async function loadWishes(){
- const {data,error}=await db.from("wishes").select("*").order("created_at",{ascending:false});
- if(error){document.getElementById("wishes").textContent="Wishes will appear here soon.";return;}
- document.getElementById("wishes").innerHTML="";
- data.forEach(w=>{
-  const div=document.createElement("div");
-  div.className="wish";
-  const msg=document.createElement("p");msg.textContent="“"+w.message+"”";
-  const name=document.createElement("small");name.textContent="— "+w.guest_name;
-  div.append(msg,name);document.getElementById("wishes").append(div);
- });
-}
-document.getElementById("wishForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const status=document.getElementById("wishStatus");
- status.textContent="Sending...";
- const {error}=await db.from("wishes").insert({
-  guest_name:document.getElementById("guestName").value.trim(),
-  message:document.getElementById("wishMessage").value.trim()
- });
- if(error){status.textContent="Unable to send. Please try again.";return;}
- status.textContent="Your blessing has been added. Thank you! ❤️";
- e.target.reset();loadWishes();
+document.getElementById("wishForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const status = document.getElementById("wishStatus");
+  status.textContent = "Sending your blessings...";
+  const guest_name = document.getElementById("guestName").value.trim();
+  const message = document.getElementById("wishMessage").value.trim();
+  const {error} = await db.from("wishes").insert([{guest_name,message}]);
+  if(error){status.textContent = "Couldn't send. Please try again.";return;}
+  e.target.reset();
+  status.textContent = "Thank you! Your blessings have been shared.";
+  loadWishes();
 });
 
-async function uploadPhotos(){
- const files=document.getElementById("photoInput").files;
- const status=document.getElementById("uploadStatus");
- if(!files.length){status.textContent="Please select photographs first.";return;}
- status.textContent="Uploading...";
- for(const file of files){
-  if(file.size>50*1024*1024){status.textContent="A photo exceeds the 50 MB limit.";return;}
-  const path=Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const {error}=await db.storage.from("wedding-photos").upload(path,file);
-  if(error){status.textContent="Upload failed. Please try again.";return;}
- }
- status.textContent="Photographs uploaded successfully! ❤️";
- document.getElementById("photoInput").value="";
- loadPhotos();
+async function loadWishes(){
+  const {data,error} = await db.from("wishes").select("guest_name,message,created_at").order("created_at",{ascending:false}).limit(50);
+  const list = document.getElementById("wishesList");
+  if(error){list.textContent="Wishes are temporarily unavailable.";return;}
+  list.replaceChildren();
+  data.forEach(w=>{
+    const card=document.createElement("div");card.className="wish";
+    const name=document.createElement("strong");name.textContent=w.guest_name;
+    const msg=document.createElement("p");msg.textContent=w.message;
+    card.append(name,msg);list.append(card);
+  });
 }
 
-async function loadPhotos(){
- const {data,error}=await db.storage.from("wedding-photos").list("",{limit:100,sortBy:{column:"created_at",order:"desc"}});
- if(error)return;
- const gallery=document.getElementById("memoryGallery");
- gallery.innerHTML="";
- data.forEach(file=>{
-  const {data:url}=db.storage.from("wedding-photos").getPublicUrl(file.name);
-  const img=document.createElement("img");
-  img.src=url.publicUrl;img.alt="Wedding memory";
-  img.style="width:100%;height:180px;object-fit:cover;border:1px solid #d8b56d";
-  gallery.append(img);
- });
+document.getElementById("photoForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const status=document.getElementById("photoStatus");
+  const name=document.getElementById("photoName").value.trim();
+  const file=document.getElementById("photoFile").files[0];
+  if(!file){status.textContent="Please choose a photo.";return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="Please upload a JPG, PNG or WebP image.";return;}
+  if(file.size>50*1024*1024){status.textContent="Photo must be smaller than 50 MB.";return;}
+  status.textContent="Uploading your photo...";
+  const safeName=name.replace(/[^a-z0-9_-]/gi,"_").slice(0,40)||"guest";
+  const path=Date.now()+"_"+safeName+"_"+Math.random().toString(36).slice(2)+"."+file.name.split(".").pop().toLowerCase();
+  const {error}=await db.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});
+  if(error){status.textContent="Upload failed. Please try again.";return;}
+  e.target.reset();
+  status.textContent="Thank you! Your photo has been uploaded.";
+  loadGallery();
+});
+
+async function loadGallery(){
+  const {data,error}=await db.storage.from(bucket).list("",{limit:60,sortBy:{column:"created_at",order:"desc"}});
+  const gallery=document.getElementById("gallery");
+  if(error){gallery.textContent="Gallery is temporarily unavailable.";return;}
+  gallery.replaceChildren();
+  data.filter(f=>f.name && !f.name.startsWith(".")).forEach(f=>{
+    const {data:urlData}=db.storage.from(bucket).getPublicUrl(f.name);
+    const img=document.createElement("img");
+    img.src=urlData.publicUrl;img.alt="Wedding memory";img.loading="lazy";
+    gallery.append(img);
+  });
 }
-if(!SUPABASE_KEY.includes("PASTE_YOUR")){loadWishes();loadPhotos();}
+loadWishes();
+loadGallery();
 </script>
 </body>
 </html>
