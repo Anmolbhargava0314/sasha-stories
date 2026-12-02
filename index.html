@@ -128,6 +128,48 @@ animation: petalsFall 25s linear infinite;
   position: relative;
   z-index: 6;
 }
+  .love-story {
+  background: #fff8ec;
+  text-align: center;
+}
+
+.story-intro {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.story-photos {
+  max-width: 900px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.story-photos img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: 0 4px 18px #4b101d20;
+  border-radius: 4px;
+}
+
+.story-ending {
+  color: #9b702f;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+@media(max-width:480px) {
+  .story-photos img {
+    height: 190px;
+  }
+}
 </style>
 </head>
 <body>
