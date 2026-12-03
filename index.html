@@ -367,14 +367,28 @@ animation: petalsFall 25s linear infinite;
   <h2 class="section-title">Your Blessings</h2>
   <p class="subtitle">LEAVE A WISH FOR THE COUPLE</p>
   <div class="form-wrap">
-    <form id="wishForm">
-      <label>Your name</label>
-      <input id="guestName" maxlength="60" required placeholder="Enter your name">
-      <label>Your wishes for Akansha &amp; Sanay</label>
-      <textarea id="wishMessage" maxlength="500" required placeholder="Write your blessings here..."></textarea>
-      <button class="btn" type="submit">SEND BLESSINGS</button>
-      <div class="status" id="wishStatus"></div>
-    </form>
+   <form id="wishForm">
+  <label>Your name</label>
+  <input id="guestName" maxlength="60" required placeholder="Enter your name">
+
+  <label>Your wishes for Akansha &amp; Sanay</label>
+  <textarea id="wishMessage" maxlength="500" required placeholder="Write your blessings here..."></textarea>
+
+  <button class="btn" type="button" id="previewWishBtn">
+    PREVIEW BLESSING
+  </button>
+
+  <div id="wishPreview" style="display:none; margin-top:20px; padding:20px; border:1px solid #d7b46a; border-radius:12px;">
+    <h3>Your Blessing Preview</h3>
+    <p id="previewGuestName"></p>
+    <p id="previewWishMessage"></p>
+
+    <button class="btn" type="button" id="editWishBtn">EDIT</button>
+    <button class="btn" type="submit" id="confirmWishBtn">SUBMIT BLESSING</button>
+  </div>
+
+  <div class="status" id="wishStatus"></div>
+</form>
   </div>
   <div class="wishes" id="wishesList"></div>
 </section>
@@ -433,18 +447,51 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-document.getElementById("wishForm").addEventListener("submit", async e=>{
+
+const wishForm = document.getElementById("wishForm");
+const previewBtn = document.getElementById("previewWishBtn");
+const editBtn = document.getElementById("editWishBtn");
+const wishPreview = document.getElementById("wishPreview");
+
+previewBtn.addEventListener("click", () => {
+  if (!wishForm.reportValidity()) return;
+
+  document.getElementById("previewGuestName").textContent =
+    document.getElementById("guestName").value.trim();
+
+  document.getElementById("previewWishMessage").textContent =
+    document.getElementById("wishMessage").value.trim();
+
+  wishPreview.style.display = "block";
+});
+
+editBtn.addEventListener("click", () => {
+  wishPreview.style.display = "none";
+  document.getElementById("wishMessage").focus();
+});
+
+wishForm.addEventListener("submit", async e => {
   e.preventDefault();
+
   const status = document.getElementById("wishStatus");
   status.textContent = "Sending your blessings...";
+
   const guest_name = document.getElementById("guestName").value.trim();
   const message = document.getElementById("wishMessage").value.trim();
-  const {error} = await db.from("wishes").insert([{guest_name,message}]);
-  if(error){status.textContent = "Couldn't send. Please try again.";return;}
-  e.target.reset();
+
+  const { error } = await db.from("wishes").insert([{ guest_name, message }]);
+
+  if (error) {
+    status.textContent = "Couldn't send. Please try again.";
+    return;
+  }
+
+  wishForm.reset();
+  wishPreview.style.display = "none";
   status.textContent = "Thank you! Your blessings have been shared.";
   loadWishes();
 });
+
 
 async function loadWishes(){
   const {data,error} = await db.from("wishes").select("guest_name,message,created_at").order("created_at",{ascending:false}).limit(50);
