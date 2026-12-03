@@ -505,7 +505,15 @@ document.getElementById("photoForm").addEventListener("submit", async e => {
     );
 
     if (error) throw error;
+const { error: submissionError } = await db
+  .from("photo_submissions")
+  .insert([{
+    guest_name: name,
+    file_path: path,
+    status: "pending"
+  }]);
 
+if (submissionError) throw submissionError;
     e.target.reset();
     status.textContent = "Thank you! Your photo has been uploaded.";
     loadGallery();
@@ -531,7 +539,35 @@ document.getElementById("photoForm").addEventListener("submit", async e => {
   loadGallery();
 });
 
-async function loadGallery(){
+async function loadGallery() {
+  const gallery = document.getElementById("gallery");
+
+  const { data, error } = await db
+    .from("photo_submissions")
+    .select("guest_name,file_path")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    gallery.textContent = "Gallery is temporarily unavailable.";
+    return;
+  }
+
+  gallery.replaceChildren();
+
+  data.forEach(photo => {
+    const { data: urlData } = db.storage
+      .from(bucket)
+      .getPublicUrl(photo.file_path);
+
+    const img = document.createElement("img");
+    img.src = urlData.publicUrl;
+    img.alt = "Wedding memory shared by " + photo.guest_name;
+    img.loading = "lazy";
+
+    gallery.append(img);
+  });
+}
   const {data,error}=await db.storage.from(bucket).list("",{limit:60,sortBy:{column:"created_at",order:"desc"}});
   const gallery=document.getElementById("gallery");
   if(error){gallery.textContent="Gallery is temporarily unavailable.";return;}
