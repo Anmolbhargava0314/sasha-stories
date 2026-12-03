@@ -500,26 +500,6 @@ wishForm.addEventListener("submit", async e => {
 
   loadWishes();
 });
-
-
- 
-
-
-  if (error || !data || data.length === 0) {
-    status.textContent = "Blessing not found. Please check your edit code.";
-    return;
-  }
-
-  document.getElementById("editGuestName").value = data[0].guest_name;
-  document.getElementById("editWishMessage").value = data[0].message;
-
-  panel.style.display = "block";
-  status.textContent = "Your blessing is ready to edit.";
-});
-
-
-
-
 async function loadWishes(){
   const {data,error} = await db.from("wishes").select("guest_name,message,created_at").order("created_at",{ascending:false}).limit(50);
   const list = document.getElementById("wishesList");
