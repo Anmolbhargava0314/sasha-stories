@@ -523,21 +523,6 @@ if (submissionError) throw submissionError;
     status.textContent = "Upload failed. Please try again.";
   }
 });
-  const status=document.getElementById("photoStatus");
-  const name=document.getElementById("photoName").value.trim();
-  const file=document.getElementById("photoFile").files[0];
-  if(!file){status.textContent="Please choose a photo.";return;}
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status.textContent="Please upload a JPG, PNG or WebP image.";return;}
-  if(file.size>50*1024*1024){status.textContent="Photo must be smaller than 50 MB.";return;}
-  status.textContent="Uploading your photo...";
-  const safeName=name.replace(/[^a-z0-9_-]/gi,"_").slice(0,40)||"guest";
-  const path=Date.now()+"_"+safeName+"_"+Math.random().toString(36).slice(2)+"."+file.name.split(".").pop().toLowerCase();
-  const {error}=await db.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});
-  if(error){status.textContent="Upload failed. Please try again.";return;}
-  e.target.reset();
-  status.textContent="Thank you! Your photo has been uploaded.";
-  loadGallery();
-});
 
 async function loadGallery() {
   const gallery = document.getElementById("gallery");
@@ -568,17 +553,7 @@ async function loadGallery() {
     gallery.append(img);
   });
 }
-  const {data,error}=await db.storage.from(bucket).list("",{limit:60,sortBy:{column:"created_at",order:"desc"}});
-  const gallery=document.getElementById("gallery");
-  if(error){gallery.textContent="Gallery is temporarily unavailable.";return;}
-  gallery.replaceChildren();
-  data.filter(f=>f.name && !f.name.startsWith(".")).forEach(f=>{
-    const {data:urlData}=db.storage.from(bucket).getPublicUrl(f.name);
-    const img=document.createElement("img");
-    img.src=urlData.publicUrl;img.alt="Wedding memory";img.loading="lazy";
-    gallery.append(img);
-  });
-}
+ 
 loadWishes();
 loadGallery();
 </script>
