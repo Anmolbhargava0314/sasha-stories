@@ -557,6 +557,64 @@ document.getElementById("copyEditCodeBtn").addEventListener("click", async () =>
   }
 });
 
+document.getElementById("findWishBtn").addEventListener("click", async () => {
+  const code = document.getElementById("editCodeInput").value.trim().toUpperCase();
+  const status = document.getElementById("editWishStatus");
+  const panel = document.getElementById("editWishPanel");
+
+  panel.style.display = "none";
+
+  if (!code) {
+    status.textContent = "Please enter your edit code.";
+    return;
+  }
+
+  status.textContent = "Finding your blessing...";
+
+  const { data, error } = await db.rpc("get_wish_for_edit", {
+    p_edit_code: code
+  });
+
+  if (error || !data || data.length === 0) {
+    status.textContent = "Blessing not found. Please check your edit code.";
+    return;
+  }
+
+  document.getElementById("editGuestName").value = data[0].guest_name;
+  document.getElementById("editWishMessage").value = data[0].message;
+
+  panel.style.display = "block";
+  status.textContent = "Your blessing is ready to edit.";
+});
+
+document.getElementById("saveEditedWishBtn").addEventListener("click", async () => {
+  const code = document.getElementById("editCodeInput").value.trim().toUpperCase();
+  const guest_name = document.getElementById("editGuestName").value.trim();
+  const message = document.getElementById("editWishMessage").value.trim();
+  const status = document.getElementById("editWishStatus");
+
+  if (!guest_name || !message) {
+    status.textContent = "Please fill in your name and blessing.";
+    return;
+  }
+
+  status.textContent = "Saving your changes...";
+
+  const { data, error } = await db.rpc("update_wish_by_code", {
+    p_edit_code: code,
+    p_guest_name: guest_name,
+    p_message: message
+  });
+
+  if (error || data !== true) {
+    status.textContent = "Couldn't update. Please check your edit code.";
+    return;
+  }
+
+  status.textContent = "Your blessing has been updated successfully!";
+  loadWishes();
+});
+
 
 
 async function loadWishes(){
