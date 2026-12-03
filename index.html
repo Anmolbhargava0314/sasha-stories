@@ -502,34 +502,7 @@ wishForm.addEventListener("submit", async e => {
 });
 
 
-  if (error) {
-    console.error(error);
-    status.textContent = "Couldn't send. Please try again.";
-    return;
-  }
-
-  wishForm.reset();
-  wishPreview.style.display = "none";
-
-  document.getElementById("guestEditCode").textContent = editCode;
-  notice.style.display = "block";
-
-  status.textContent = "Thank you! Your blessings have been shared. Save your edit code!";
-  loadWishes();
-});
-
-document.getElementById("copyEditCodeBtn").addEventListener("click", async () => {
-  const code = document.getElementById("guestEditCode").textContent;
-
-  try {
-    await navigator.clipboard.writeText(code);
-    document.getElementById("wishStatus").textContent = "Edit code copied!";
-  } catch {
-    document.getElementById("wishStatus").textContent =
-      "Please select and copy your edit code.";
-  }
-});
-
+ 
 
 
   if (error || !data || data.length === 0) {
