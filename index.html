@@ -561,7 +561,6 @@ window.addEventListener("load", function () {
   }, 4500);
 });
   const weddingMusic = document.getElementById("weddingMusic");
-const weddingMusic = document.getElementById("weddingMusic");
 
 weddingMusic.volume = 0.15;
 
@@ -575,6 +574,10 @@ function startBackgroundMusic() {
   }).catch(error => {
     console.log("Music playback failed:", error);
   });
+}
+
+document.addEventListener("click", startBackgroundMusic, { once: true });
+document.addEventListener("touchstart", startBackgroundMusic, { once: true });
 }
 
 document.addEventListener("click", startBackgroundMusic, { once: true });
