@@ -561,14 +561,18 @@ window.addEventListener("load", function () {
   }, 4500);
 });
   const weddingMusic = document.getElementById("weddingMusic");
-const musicButton = document.getElementById("musicButton");
-
 const weddingMusic = document.getElementById("weddingMusic");
 
 weddingMusic.volume = 0.15;
 
+let musicStarted = false;
+
 function startBackgroundMusic() {
-  weddingMusic.play().catch(error => {
+  if (musicStarted) return;
+
+  weddingMusic.play().then(() => {
+    musicStarted = true;
+  }).catch(error => {
     console.log("Music playback failed:", error);
   });
 }
