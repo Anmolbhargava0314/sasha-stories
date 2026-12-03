@@ -484,9 +484,12 @@ wishForm.addEventListener("submit", async e => {
   const guest_name = document.getElementById("guestName").value.trim();
   const message = document.getElementById("wishMessage").value.trim();
 
-  const { error } = await db.from("wishes").insert([{ guest_name, message }]);
+  const { error } = await db.from("wishes").insert([
+    { guest_name, message }
+  ]);
 
   if (error) {
+    console.error(error);
     status.textContent = "Couldn't send. Please try again.";
     return;
   }
@@ -494,6 +497,7 @@ wishForm.addEventListener("submit", async e => {
   wishForm.reset();
   wishPreview.style.display = "none";
   status.textContent = "Thank you! Your blessings have been shared.";
+
   loadWishes();
 });
 
