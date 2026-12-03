@@ -71,11 +71,41 @@ section{padding:65px 18px}
 .countdown small{font-size:9px;letter-spacing:1px}
 .events{background:#f5ead8}
 .event-grid{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
-.event{background:#fffaf2;border:1px solid #e5d2ad;padding:23px;border-radius:5px}
-.event .date{color:#a57935;font-size:11px;letter-spacing:2px}
-.event h3{font-size:27px;color:var(--maroon);margin:10px 0}
-.event p{font-size:12px;line-height:1.8;margin:5px 0}
-.theme{color:#9b702f;font-weight:600}
+.event {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  padding: 25px;
+  border: 1px solid #d7b46a;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 5px 18px #4b101d18;
+}
+
+.event::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,248,236,0.62);
+}
+
+.event > * {
+  position: relative;
+  z-index: 1;
+}
+
+.event-lagan {background-image:url('lagan-puja.png')}
+.event-mehendi {background-image:url('rang-e-mehendi.png')}
+.event-haldi {background-image:url('golden-glow-haldi.png')}
+.event-sangeet {background-image:url('night-of-rings-revelry.png')}
+.event-chak {background-image:url('chak-bhaat.png')}
+.event-barat {background-image:url('swagat-barat.png')}
+
+.event .date {color:#805b26;font-size:11px;letter-spacing:1px}
+.event h3 {font-size:27px;color:var(--maroon);margin:10px 0}
+.event p {font-size:12px;line-height:1.8;margin:5px 0}
+.theme {color:#805b26;font-weight:600}
 .venue{text-align:center;background:var(--maroon);color:white}
 .venue .section-title{color:#f3d18b}
 .venue p{line-height:2;font-size:13px}
