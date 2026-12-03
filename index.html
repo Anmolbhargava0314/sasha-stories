@@ -560,7 +560,17 @@ window.addEventListener("load", function () {
     if (gate) gate.remove();
   }, 4500);
 });
-  const weddingMusic = document.getElementById("weddingMusic");
+ 
+  
+<script>
+window.addEventListener("load", function () {
+  const gate = document.getElementById("gateOpening");
+  setTimeout(() => {
+    if (gate) gate.remove();
+  }, 4500);
+});
+
+const weddingMusic = document.getElementById("weddingMusic");
 
 weddingMusic.volume = 0.15;
 
@@ -578,11 +588,4 @@ function startBackgroundMusic() {
 
 document.addEventListener("click", startBackgroundMusic, { once: true });
 document.addEventListener("touchstart", startBackgroundMusic, { once: true });
-}
-
-document.addEventListener("click", startBackgroundMusic, { once: true });
-document.addEventListener("touchstart", startBackgroundMusic, { once: true });
-}
 </script>
-</body>
-</html>
