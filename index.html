@@ -563,11 +563,13 @@ window.addEventListener("load", function () {
   const weddingMusic = document.getElementById("weddingMusic");
 const musicButton = document.getElementById("musicButton");
 
+const weddingMusic = document.getElementById("weddingMusic");
+
 weddingMusic.volume = 0.15;
 
 function startBackgroundMusic() {
   weddingMusic.play().catch(error => {
-    console.log("Music will start after the next interaction.");
+    console.log("Music playback failed:", error);
   });
 }
 
