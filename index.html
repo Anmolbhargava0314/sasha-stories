@@ -563,18 +563,16 @@ window.addEventListener("load", function () {
   const weddingMusic = document.getElementById("weddingMusic");
 const musicButton = document.getElementById("musicButton");
 
-async function toggleMusic() {
-  if (weddingMusic.paused) {
-    try {
-      await weddingMusic.play();
-      musicButton.textContent = "♫ Pause Music";
-    } catch (error) {
-      musicButton.textContent = "Tap to Play Music";
-    }
-  } else {
-    weddingMusic.pause();
-    musicButton.textContent = "♫ Play Music";
-  }
+weddingMusic.volume = 0.15;
+
+function startBackgroundMusic() {
+  weddingMusic.play().catch(error => {
+    console.log("Music will start after the next interaction.");
+  });
+}
+
+document.addEventListener("click", startBackgroundMusic, { once: true });
+document.addEventListener("touchstart", startBackgroundMusic, { once: true });
 }
 </script>
 </body>
