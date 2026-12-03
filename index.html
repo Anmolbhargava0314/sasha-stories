@@ -395,6 +395,32 @@ animation: petalsFall 25s linear infinite;
 </div>
 </form>
   </div>
+  <div style="text-align:center; margin:35px auto; padding:20px; border:1px solid #d7b46a; border-radius:12px; max-width:500px;">
+  <h3 style="color:#f3d18b;">Already Shared Your Blessing?</h3>
+  <p>Enter your edit code to review or update your message.</p>
+
+  <input id="editCodeInput" maxlength="16"
+    placeholder="Enter your 16-character edit code"
+    style="text-transform:uppercase;">
+
+  <button class="btn" type="button" id="findWishBtn">
+    FIND MY BLESSING
+  </button>
+
+  <div id="editWishPanel" style="display:none; margin-top:20px;">
+    <label>Your name</label>
+    <input id="editGuestName" maxlength="60">
+
+    <label>Your blessing</label>
+    <textarea id="editWishMessage" maxlength="500"></textarea>
+
+    <button class="btn" type="button" id="saveEditedWishBtn">
+      SAVE CHANGES
+    </button>
+  </div>
+
+  <div class="status" id="editWishStatus"></div>
+</div>
   <div class="wishes" id="wishesList"></div>
 </section>
 
