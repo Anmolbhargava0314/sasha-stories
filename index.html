@@ -580,11 +580,7 @@ weddingMusic.volume = 0.15;
 let musicStarted = false;
 
 function startBackgroundMusic() {
-  if (musicStarted) return;
-
-  weddingMusic.play().then(() => {
-    musicStarted = true;
-  }).catch(error => {
+  weddingMusic.play().catch(error => {
     console.log("Music playback failed:", error);
   });
 }
