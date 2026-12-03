@@ -388,6 +388,11 @@ animation: petalsFall 25s linear infinite;
   </div>
 
   <div class="status" id="wishStatus"></div>
+     <div id="editCodeNotice" style="display:none; margin-top:15px; padding:15px; border:1px solid #d7b46a; border-radius:10px; text-align:center;">
+  <p>Save this code to edit your blessing later:</p>
+  <strong id="guestEditCode" style="font-size:20px; letter-spacing:2px;"></strong>
+  <button class="btn" type="button" id="copyEditCodeBtn">COPY EDIT CODE</button>
+</div>
 </form>
   </div>
   <div class="wishes" id="wishesList"></div>
@@ -470,27 +475,62 @@ editBtn.addEventListener("click", () => {
   document.getElementById("wishMessage").focus();
 });
 
+
+function generateEditCode() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+
+  return Array.from(bytes, b => alphabet[b & 31]).join("");
+}
+
 wishForm.addEventListener("submit", async e => {
   e.preventDefault();
 
   const status = document.getElementById("wishStatus");
+  const notice = document.getElementById("editCodeNotice");
+
   status.textContent = "Sending your blessings...";
+  notice.style.display = "none";
 
   const guest_name = document.getElementById("guestName").value.trim();
   const message = document.getElementById("wishMessage").value.trim();
+  const editCode = generateEditCode();
 
-  const { error } = await db.from("wishes").insert([{ guest_name, message }]);
+  const { error } = await db.rpc("create_wish_with_code", {
+    p_guest_name: guest_name,
+    p_message: message,
+    p_edit_code: editCode
+  });
 
   if (error) {
+    console.error(error);
     status.textContent = "Couldn't send. Please try again.";
     return;
   }
 
   wishForm.reset();
   wishPreview.style.display = "none";
-  status.textContent = "Thank you! Your blessings have been shared.";
+
+  document.getElementById("guestEditCode").textContent = editCode;
+  notice.style.display = "block";
+
+  status.textContent = "Thank you! Your blessings have been shared. Save your edit code!";
   loadWishes();
 });
+
+document.getElementById("copyEditCodeBtn").addEventListener("click", async () => {
+  const code = document.getElementById("guestEditCode").textContent;
+
+  try {
+    await navigator.clipboard.writeText(code);
+    document.getElementById("wishStatus").textContent = "Edit code copied!";
+  } catch {
+    document.getElementById("wishStatus").textContent =
+      "Please select and copy your edit code.";
+  }
+});
+
 
 
 async function loadWishes(){
