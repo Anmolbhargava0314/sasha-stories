@@ -363,64 +363,35 @@ animation: petalsFall 25s linear infinite;
 </section>
 
 
+
 <section id="wishes">
   <h2 class="section-title">Your Blessings</h2>
   <p class="subtitle">LEAVE A WISH FOR THE COUPLE</p>
+
   <div class="form-wrap">
-   <form id="wishForm">
-  <label>Your name</label>
-  <input id="guestName" maxlength="60" required placeholder="Enter your name">
+    <form id="wishForm">
+      <label>Your name</label>
+      <input id="guestName" maxlength="60" required placeholder="Enter your name">
 
-  <label>Your wishes for Akansha &amp; Sanay</label>
-  <textarea id="wishMessage" maxlength="500" required placeholder="Write your blessings here..."></textarea>
+      <label>Your wishes for Akansha &amp; Sanay</label>
+      <textarea id="wishMessage" maxlength="500" required placeholder="Write your blessings here..."></textarea>
 
-  <button class="btn" type="button" id="previewWishBtn">
-    PREVIEW BLESSING
-  </button>
+      <button class="btn" type="button" id="previewWishBtn">
+        PREVIEW BLESSING
+      </button>
 
-  <div id="wishPreview" style="display:none; margin-top:20px; padding:20px; border:1px solid #d7b46a; border-radius:12px;">
-    <h3>Your Blessing Preview</h3>
-    <p id="previewGuestName"></p>
-    <p id="previewWishMessage"></p>
+      <div id="wishPreview" style="display:none; margin-top:20px; padding:20px; border:1px solid #d7b46a; border-radius:12px;">
+        <h3>Your Blessing Preview</h3>
+        <p id="previewGuestName"></p>
+        <p id="previewWishMessage"></p>
+        <button class="btn" type="button" id="editWishBtn">EDIT</button>
+        <button class="btn" type="submit" id="confirmWishBtn">SEND BLESSINGS</button>
+      </div>
 
-    <button class="btn" type="button" id="editWishBtn">EDIT</button>
-    <button class="btn" type="submit" id="confirmWishBtn">SUBMIT BLESSING</button>
+      <div class="status" id="wishStatus"></div>
+    </form>
   </div>
 
-  <div class="status" id="wishStatus"></div>
-     <div id="editCodeNotice" style="display:none; margin-top:15px; padding:15px; border:1px solid #d7b46a; border-radius:10px; text-align:center;">
-  <p>Save this code to edit your blessing later:</p>
-  <strong id="guestEditCode" style="font-size:20px; letter-spacing:2px;"></strong>
-  <button class="btn" type="button" id="copyEditCodeBtn">COPY EDIT CODE</button>
-</div>
-</form>
-  </div>
-  <div style="text-align:center; margin:35px auto; padding:20px; border:1px solid #d7b46a; border-radius:12px; max-width:500px;">
-  <h3 style="color:#f3d18b;">Already Shared Your Blessing?</h3>
-  <p>Enter your edit code to review or update your message.</p>
-
-  <input id="editCodeInput" maxlength="16"
-    placeholder="Enter your 16-character edit code"
-    style="text-transform:uppercase;">
-
-  <button class="btn" type="button" id="findWishBtn">
-    FIND MY BLESSING
-  </button>
-
-  <div id="editWishPanel" style="display:none; margin-top:20px;">
-    <label>Your name</label>
-    <input id="editGuestName" maxlength="60">
-
-    <label>Your blessing</label>
-    <textarea id="editWishMessage" maxlength="500"></textarea>
-
-    <button class="btn" type="button" id="saveEditedWishBtn">
-      SAVE CHANGES
-    </button>
-  </div>
-
-  <div class="status" id="editWishStatus"></div>
-</div>
   <div class="wishes" id="wishesList"></div>
 </section>
 
@@ -502,32 +473,29 @@ editBtn.addEventListener("click", () => {
 });
 
 
-function generateEditCode() {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const bytes = new Uint8Array(16);
-  crypto.getRandomValues(bytes);
-
-  return Array.from(bytes, b => alphabet[b & 31]).join("");
-}
 
 wishForm.addEventListener("submit", async e => {
   e.preventDefault();
 
   const status = document.getElementById("wishStatus");
-  const notice = document.getElementById("editCodeNotice");
-
-  status.textContent = "Sending your blessings...";
-  notice.style.display = "none";
+  status.textContent = "Sharing your blessings...";
 
   const guest_name = document.getElementById("guestName").value.trim();
   const message = document.getElementById("wishMessage").value.trim();
-  const editCode = generateEditCode();
 
-  const { error } = await db.rpc("create_wish_with_code", {
-    p_guest_name: guest_name,
-    p_message: message,
-    p_edit_code: editCode
-  });
+  const { error } = await db.from("wishes").insert([{ guest_name, message }]);
+
+  if (error) {
+    status.textContent = "Couldn't send. Please try again.";
+    return;
+  }
+
+  wishForm.reset();
+  wishPreview.style.display = "none";
+  status.textContent = "Thank you! Your blessings have been shared.";
+  loadWishes();
+});
+
 
   if (error) {
     console.error(error);
@@ -557,23 +525,7 @@ document.getElementById("copyEditCodeBtn").addEventListener("click", async () =>
   }
 });
 
-document.getElementById("findWishBtn").addEventListener("click", async () => {
-  const code = document.getElementById("editCodeInput").value.trim().toUpperCase();
-  const status = document.getElementById("editWishStatus");
-  const panel = document.getElementById("editWishPanel");
 
-  panel.style.display = "none";
-
-  if (!code) {
-    status.textContent = "Please enter your edit code.";
-    return;
-  }
-
-  status.textContent = "Finding your blessing...";
-
-  const { data, error } = await db.rpc("get_wish_for_edit", {
-    p_edit_code: code
-  });
 
   if (error || !data || data.length === 0) {
     status.textContent = "Blessing not found. Please check your edit code.";
